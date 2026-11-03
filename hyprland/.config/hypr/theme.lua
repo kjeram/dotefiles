@@ -31,9 +31,15 @@ hl.config({
       inactive_border = M.overlay0,
       active_border = M.lavender,
     },
+    snap = {
+      enabled = true,
+      respect_gaps = true,
+    },
   },
   dwindle = {
+    force_split = 2,
     preserve_split = true,
+    split_width_multiplier = 1.5
   },
 })
 
@@ -58,5 +64,6 @@ hl.config({
     font_family = font_family,
     force_default_wallpaper = 1,
     mouse_move_focuses_monitor = true,
+    middle_click_paste = false,
   },
 })

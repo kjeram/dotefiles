@@ -10,8 +10,6 @@ local up_alt = "w"
 local right_alt = "d"
 
 local term = "kitty"
-local bar = "waybar"
--- local bar = waybar
 
 -- Move focus around
 hl.bind("SUPER + " .. left, hl.dsp.focus({ direction = "left" }))
@@ -27,10 +25,6 @@ hl.bind("SUPER + SHIFT + " .. left, hl.dsp.window.move({ direction = "l" }))
 hl.bind("SUPER + SHIFT + " .. down, hl.dsp.window.move({ direction = "d" }))
 hl.bind("SUPER + SHIFT + " .. up, hl.dsp.window.move({ direction = "u" }))
 hl.bind("SUPER + SHIFT + " .. right, hl.dsp.window.move({ direction = "r" }))
-
--- Bar
-hl.bind("SUPER + b", hl.dsp.exec_cmd(bar))
-hl.bind("SUPER + SHIFT + b", hl.dsp.exec_cmd("pkill waybar"))
 
 -- Termninal
 hl.bind("SUPER + Return", hl.dsp.exec_cmd(term))
@@ -50,6 +44,10 @@ hl.bind("SUPER + SHIFT + C", hl.dsp.window.close())
 -- dwindle
 hl.bind("SUPER + Tab", hl.dsp.layout("togglesplit"))
 
+hl.bind("SUPER + m", hl.dsp.workspace.toggle_special("minimize"))
+hl.bind("SUPER + SHIFT + m", hl.dsp.window.move({ workspace = "special:minimize", follow = false }))
+hl.bind("SUPER + CONTROL + m", hl.dsp.window.move({ workspace = "special:minimize", follow = true }))
+
 -- Make the current focus fullscreen
 hl.bind("SUPER + ALT + f", hl.dsp.window.fullscreen())
 hl.bind("SUPER + ALT + SHIFT + f", hl.dsp.window.fullscreen_state({ internal = 0, client = 2 }))
@@ -66,30 +64,30 @@ hl.bind("SUPER + mouse_up", hl.dsp.focus({ workspace = "m-1" }))
 hl.bind("SUPER + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true })
 hl.bind("SUPER + x", hl.dsp.cursor.move({ x = 10, y = 10 }))
-hl.bind("SUPER + z", hl.dsp.submap("fastedit"))
+hl.bind("SUPER + z", hl.dsp.submap("resize"))
 
 hl.define_submap("resize", function()
-  hl.bind("CTRL + " .. right_alt, hl.dsp.window.resize({ x = 1, y = 0 }))
-  hl.bind("CTRL + " .. left_alt, hl.dsp.window.resize({ x = -1, y = 0 }))
-  hl.bind("CTRL + " .. up_alt, hl.dsp.window.resize({ x = 0, y = -1 }))
-  hl.bind("CTRL + " .. down_alt, hl.dsp.window.resize({ x = 0, y = 1 }))
+  hl.bind("escape", hl.dsp.submap("reset"))
 
-  hl.bind(right_alt, hl.dsp.window.resize({ x = 10, y = 0 }))
-  hl.bind(left_alt, hl.dsp.window.resize({ x = -10, y = 0 }))
-  hl.bind(up_alt, hl.dsp.window.resize({ x = 0, y = -10 }))
-  hl.bind(down_alt, hl.dsp.window.resize({ x = 0, y = 10 }))
+  hl.bind("CTRL + " .. right_alt, hl.dsp.window.resize({ x = 1, y = 0, relative = true, }))
+  hl.bind("CTRL + " .. left_alt, hl.dsp.window.resize({ x = -1, y = 0, relative = true, }))
+  hl.bind("CTRL + " .. up_alt, hl.dsp.window.resize({ x = 0, y = -1, relative = true, }))
+  hl.bind("CTRL + " .. down_alt, hl.dsp.window.resize({ x = 0, y = 1, relative = true, }))
 
-  hl.bind("SHIFT + " .. right_alt, hl.dsp.window.resize({ x = 50, y = 0 }))
-  hl.bind("SHIFT + " .. left_alt, hl.dsp.window.resize({ x = -50, y = 0 }))
-  hl.bind("SHIFT + " .. up_alt, hl.dsp.window.resize({ x = 0, y = -50 }))
-  hl.bind("SHIFT + " .. down_alt, hl.dsp.window.resize({ x = 0, y = 50 }))
+  hl.bind(right_alt, hl.dsp.window.resize({ x = 10, y = 0, relative = true, }))
+  hl.bind(left_alt, hl.dsp.window.resize({ x = -10, y = 0, relative = true, }))
+  hl.bind(up_alt, hl.dsp.window.resize({ x = 0, y = -10, relative = true, }))
+  hl.bind(down_alt, hl.dsp.window.resize({ x = 0, y = 10, relative = true, }))
+
+  hl.bind("SHIFT + " .. right_alt, hl.dsp.window.resize({ x = 50, y = 0, relative = true, }))
+  hl.bind("SHIFT + " .. left_alt, hl.dsp.window.resize({ x = -50, y = 0, relative = true, }))
+  hl.bind("SHIFT + " .. up_alt, hl.dsp.window.resize({ x = 0, y = -50, relative = true, }))
+  hl.bind("SHIFT + " .. down_alt, hl.dsp.window.resize({ x = 0, y = 50, relative = true, }))
 
   hl.bind(left, hl.dsp.focus({ direction = "left" }))
   hl.bind(down, hl.dsp.focus({ direction = "down" }))
   hl.bind(up, hl.dsp.focus({ direction = "up" }))
   hl.bind(right, hl.dsp.focus({ direction = "right" }))
-
-  hl.bind("escape", hl.dsp.submap("reset"))
 end)
 
 -- Screenshit

@@ -15,7 +15,7 @@ hl.config({
   },
 
   cursor = {
-    inactive_timeout = 30,
+    inactive_timeout = 20.00,
     no_warps = true,
     -- zoom_factor = 1.0
     enable_hyprcursor = true,
