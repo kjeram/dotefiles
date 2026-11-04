@@ -18,13 +18,11 @@
   font-family: var(--font-family);
 }
 
-
 body {
   @media not -moz-pref("browser.nova.enabled") {
     background-color: transparent !important;
   }
 }
-
 
 /* ------------------- Tabs ------------------- */
 
@@ -34,7 +32,7 @@ body {
 
 /* Fix tab offset */
 #TabsToolbar {
-  margin: 0 2px -2px;
+  margin: 0 2px -1px;
 }
 
 /* Force height */
@@ -63,7 +61,6 @@ body {
 .tabbrowser-tab:not([pinned]) .tab-icon-stack,
 .tab-loading-burst,
 .tab-close-button,
-#new-tab-button,
 .tab-secondary-label,
 .tab-audio-button,
 #tabs-newtab-button {
@@ -135,7 +132,15 @@ toolbarbutton#scrollbutton-down {
 }
 
 /* popout panel */
+.urlbar-background,
+.button-background {
+  background: transparent !important;
+}
 
-panel {
-  zoom: 0.999;
+.button-background > label:nth-child(2) {
+  display: none;
+}
+
+#main-button {
+  margin: 0 -4px 0 0 !important;
 }
