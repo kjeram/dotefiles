@@ -18,12 +18,12 @@ local ws_9 = { workspace = "9", default_name = "9"}
 -- row 2
 local ws_q = { workspace = "10", default_name = "Q", monitor = M.lm}
 local ws_w = { workspace = "11", default_name = "W", monitor = M.lm}
-local ws_e = { workspace = "12", default_name = "E", monitor = M.lm}
-local ws_r = { workspace = "13", default_name = "T", monitor = M.lm}
+local ws_e = { workspace = "12", default_name = "E", monitor = M.rm}
+local ws_r = { workspace = "13", default_name = "R", monitor = M.rm}
 
 -- row 3
-local ws_a = { workspace = "14", default_name = "A", monitor = M.rm}
-local ws_s = { workspace = "15", default_name = "S", monitor = M.rm}
+local ws_a = { workspace = "14", default_name = "A", monitor = M.lm}
+local ws_s = { workspace = "15", default_name = "S", monitor = M.lm}
 local ws_d = { workspace = "16", default_name = "D", monitor = M.rm}
 local ws_f = { workspace = "17", default_name = "F", monitor = M.rm}
 

@@ -84,8 +84,9 @@ end
 -- auto start desktop
 hl.monitor(lm)
 hl.monitor(uw)
--- hl.monitor(rm) # disconnected
-hl.monitor({ output = tv.output, disabled = true })
+hl.monitor(rm)
+hl.monitor(tv)
+-- hl.monitor({ output = tv.output, disabled = true })
 
 -- auto start tv
 -- hl.monitor(tv)
@@ -103,6 +104,7 @@ hl.define_submap("monitor", function ()
     hl.dispatch(hl.dsp.exec_cmd("hyprctl eval '\
       hl.monitor(" .. serialize_table(lm) .. "); \
       hl.monitor(" .. serialize_table(uw) .. "); \
+      hl.monitor(" .. serialize_table(rm) .. "); \
       hl.monitor({ output = \"" .. tv.output .. "\", disabled = true })'"))
     hl.dispatch(hl.dsp.submap("reset"))
   end)
@@ -111,6 +113,7 @@ hl.define_submap("monitor", function ()
   hl.bind("2", function ()
     hl.dispatch(hl.dsp.exec_cmd("hyprctl eval '\
       hl.monitor(" .. serialize_table(lm) .. "); \
+      hl.monitor(" .. serialize_table(rm) .. "); \
       hl.monitor({ output = \"" .. uw.output .. "\", disabled = true }); \
       hl.monitor({ output = \"" .. tv.output .. "\", disabled = true })'"))
     hl.dispatch(hl.dsp.submap("reset"))
@@ -121,7 +124,8 @@ hl.define_submap("monitor", function ()
     hl.dispatch(hl.dsp.exec_cmd("hyprctl eval '\
       hl.monitor(" .. serialize_table(tv) .. "); \
       hl.monitor({ output = \"" .. lm.output .. "\", disabled = true }); \
-      hl.monitor({ output = \"" .. uw.output .. "\", disabled = true })'"))
+      hl.monitor({ output = \"" .. uw.output .. "\", disabled = true }); \
+      hl.monitor({ output = \"" .. rm.output .. "\", disabled = true })'"))
     hl.dispatch(hl.dsp.submap("reset"))
   end)
 
@@ -130,7 +134,8 @@ hl.define_submap("monitor", function ()
     hl.dispatch(hl.dsp.exec_cmd("hyprctl eval '\
       hl.monitor(" .. serialize_table(tv_hdr) .. "); \
       hl.monitor({ output = \"" .. lm.output .. "\", disabled = true }); \
-      hl.monitor({ output = \"" .. uw.output .. "\", disabled = true })'"))
+      hl.monitor({ output = \"" .. uw.output .. "\", disabled = true }); \
+      hl.monitor({ output = \"" .. rm.output .. "\", disabled = true })'"))
     hl.dispatch(hl.dsp.submap("reset"))
   end)
 
