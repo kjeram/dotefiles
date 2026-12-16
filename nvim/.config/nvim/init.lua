@@ -2,6 +2,7 @@ require 'options'
 require 'filetypes'
 require 'autocmd'
 require 'keymaps'
+require 'lsp'
 
 -- bootstrap lazy.nvim
 local lazypath = vim.fn.stdpath('data') .. '/lazy/lazy.nvim' -- install path
