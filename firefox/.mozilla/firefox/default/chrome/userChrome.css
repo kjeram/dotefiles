@@ -1,68 +1,27 @@
 :root {
-  --tab-height: 16px;
-  --font-size: 12px;
-
-  --tab-min-height: var(--tab-height) !important;
-  --tabstrip-min-height: var(--tab-height) !important;
-  --tab-margin-block: 4px !important;
-  --toolbar-field-background-color: transparent !important;
-  /* --toolbar-bgcolor: transparent !important; */
-  --toolbar-field-border-color: transparent !important;
   --font-family: "Noto Sans" !important;
-  --focus-outline-color: unset !important;
-  --toolbox-bgcolor: transparent !important;
-  --toolbox-bgcolor-inactive: transparent !important;
+  --tabs-navbar-separator-color: --toolbar-background-color !important;
+  --toolbox-background-color: --toolbar-background-color !important;
+  --toolbox-background-color-inactive: --toolbar-background-color !important;
+  --urlbar-background-color: --toolbar-background-color !important;
 }
 
 * {
   font-family: var(--font-family);
 }
 
-body {
-  @media not -moz-pref("browser.nova.enabled") {
-    background-color: transparent !important;
-  }
-}
-
-/* ------------------- Tabs ------------------- */
-
-.browser-titlebar, #main-menubar {
-  background-color: var(--toolbar-background-color) !important;;
-}
-
-/* Fix tab offset */
-#TabsToolbar {
-  margin: 0 2px -1px;
-}
-
-/* Force height */
-#TabsToolbar-customization-target {
-  max-height: calc(var(--tab-height) + 8px);
-  height: calc(var(--tab-height) + 8px);
-}
-
 .tab-background {
   border-radius: 4px !important;
 }
 
-.tab-label-container {
-  #tabbrowser-tabs:not([secondarytext-unsupported], [orient=vertical]) & {
-    height: var(--tab-height) !important;
-  }
-}
-
-/* Font & center label*/
 .tab-label {
-  font-size: var(--font-size);
+  font-size: 12px;
   margin: auto !important;
 }
 
 /* Hide shit */
 .tabbrowser-tab:not([pinned]) .tab-icon-stack,
-.tab-loading-burst,
 .tab-close-button,
-.tab-secondary-label,
-.tab-audio-button,
 #tabs-newtab-button {
   display: none !important;
 }
@@ -79,68 +38,9 @@ body {
   }
 }
 
-/* ------------------- Navbar ------------------- */
-
-/* Force height */
-#nav-bar {
-  height: calc(var(--tab-height) + 4px);
-  font-size: var(--font-size);
-  border-top: unset !important;
-}
-
-#urlbar:not([breakout][breakout-extend]) {
-  min-height: unset !important;
-  height: calc(var(--tab-height) + 4px) !important;
-}
-
-/* Hide shit */
-.urlbar-go-button,
-.urlbar-revert-button,
 #star-button-box,
 #stop-reload-button,
 #forward-button,
-#back-button,
-#tracking-protection-icon-container {
+#back-button {
   display: None !important;
-}
-
-#trust-icon-container {
-  height: unset !important;
-}
-
-/* Make backgrounds transparent */
-.close-icon,
-#star-button-box,
-.urlbar-icon,
-.urlbar-icon-wrapper,
-toolbar .toolbarbutton-1,
-#tabbrowser-tabs toolbarbutton,
-toolbar toolbarbutton > .toolbarbutton-icon,
-toolbar toolbarbutton > .toolbarbutton-badge-stack,
-.titlebar-button,
-#identity-box,
-#trust-icon-container,
-.identity-box-button,
-#tracking-protection-icon-container,
-.findbar-textbox~toolbarbutton,
-toolbarbutton.scrollbutton-up,
-toolbarbutton.scrollbutton-down,
-toolbarbutton#scrollbutton-up,
-toolbarbutton#scrollbutton-down {
-  background-color: transparent !important;
-  border-color: transparent !important;
-}
-
-/* popout panel */
-.urlbar-background,
-.button-background {
-  background: transparent !important;
-}
-
-.button-background > label:nth-child(2) {
-  display: none;
-}
-
-#main-button {
-  margin: 0 -4px 0 0 !important;
 }
