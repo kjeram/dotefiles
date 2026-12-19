@@ -127,7 +127,7 @@
     "tooltip": false
   },
   "custom/gpu-temperature": {
-    "exec": "nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader",
+    "exec": "$HOME/.config/waybar/scripts/nvidia-gpu-temperature.sh",
     "interval": 5,
     "format": "{text:2}°C",
     "min-length": 4,
